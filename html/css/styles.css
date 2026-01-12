@@ -1,0 +1,345 @@
+@font-face {
+    font-family: "Bebas Neue";
+    src: url("../fonts/BebasNeue-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Serif Display";
+    src: url("../fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Merriweather";
+    src: url("../fonts/Merriweather-VariableFont_opsz,wdth,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Tagesschrift";
+    src: url("../fonts/Tagesschrift-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
+   THEME VARS – simple & bootstrap-nah
+========================================================= */
+:root {
+    --c-white: #ffffff;
+    --c-gray-50: #f8f9fa;
+    --c-gray-100: #f1f3f5;
+    --c-gray-200: #e9ecef;
+    --c-gray-500: #6c757d;
+    --c-gray-900: #212529;
+
+    --c-blue: #0d6efd;
+    --c-blue-hover: #0a58ca;
+
+    --c-orange: #cc3300;
+    --c-orange-hover: #a82a00;
+
+    --color-bg: var(--c-white);
+    --color-surface: var(--c-gray-50);
+    --color-surface-2: var(--c-gray-100);
+    --color-text: var(--c-gray-900);
+    --color-muted: var(--c-gray-500);
+    --color-border: var(--c-gray-200);
+
+    --color-primary: var(--c-blue);
+    --color-primary-hover: var(--c-blue-hover);
+    --color-accent: var(--c-orange);
+    --color-accent-hover: var(--c-orange-hover);
+
+    --radius-md: 0.75rem;
+    --shadow-sm: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+/* -------------------------
+   Reveal animation
+------------------------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms ease, transform 600ms ease;
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* -------------------------
+   Base
+------------------------- */
+html,
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Merriweather", serif;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+@media (min-width: 992px) {
+    section {
+        padding: 6rem 0;
+    }
+}
+
+.icons {
+    margin-right: .5em;
+}
+
+.section-title {
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.content-narrow {
+    max-width: 720px;
+}
+
+/* -------------------------
+   AUTHOR SECTION
+------------------------- */
+.author-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, var(--color-surface), var(--color-bg));
+    border-bottom: 1px solid var(--color-border);
+}
+
+.author-title {
+    font-family: "Bebas Neue", Arial, sans-serif;
+    color: var(--color-text);
+    font-size: clamp(3rem, 6vw, 5rem);
+}
+
+.author-subtitle {
+    font-family: "Merriweather", serif;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 3vw, 2rem);
+}
+
+.author-image img {
+    height: auto;
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+@media (min-width: 992px) {
+    .author-image img {
+        max-width: 320px;
+    }
+}
+
+.text-body-secondary i {
+    color: var(--color-accent);
+}
+
+/* -------------------------
+   HERO SECTION  ✅ bg-hero.gif restored
+------------------------- */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+
+    background-color: var(--color-bg);
+    background-image:
+            radial-gradient(
+                    1200px 600px at 10% 10%,
+                    rgba(13, 110, 253, 0.08),
+                    transparent 60%
+            ),
+            radial-gradient(
+                    900px 500px at 90% 30%,
+                    rgba(204, 51, 0, 0.08),
+                    transparent 60%
+            ),
+            url("../images/bg-hero.gif");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    overflow: hidden;
+    background-attachment: scroll;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero-section {
+        background-attachment: fixed;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-section {
+        background-attachment: scroll !important;
+    }
+}
+
+.hero-content {
+    text-align: left;
+}
+
+@media (min-width: 992px) {
+    .hero-content {
+        text-align: right;
+    }
+}
+
+.hero-title {
+    font-family: "Tagesschrift", serif;
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    margin-bottom: 1em;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2.2vw, 1.25rem);
+    color: var(--color-muted);
+}
+
+#farnwacht-logo {
+    max-width: 450px;
+    margin-bottom: 1.5em;
+}
+
+/* -------------------------
+   PRESS SECTION
+------------------------- */
+.section-press {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.section-press .card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-press {
+    background: var(--color-primary);
+    color: var(--c-white);
+    font-family: "Bebas Neue";
+    letter-spacing: .15em;
+}
+
+.badge-rezi {
+    background: var(--color-accent);
+    color: var(--c-white);
+}
+
+/* -------------------------
+   LINKS / ABOUT
+------------------------- */
+.section-about a {
+    text-decoration: underline;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.section-about a:hover {
+    color: var(--color-primary-hover);
+}
+
+/* -------------------------
+   BUTTONS
+------------------------- */
+.btn-author {
+    font-family: "Bebas Neue", Arial, sans-serif;
+    color: var(--c-white);
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+}
+
+.btn-author:hover,
+.btn-author:focus {
+    background-color: var(--color-primary-hover);
+}
+
+/* -------------------------
+   FOOTER
+------------------------- */
+.site-footer {
+    padding: 1rem 0;
+    background-color: var(--color-surface);
+}
+
+.footer-meta a {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.footer-meta a:hover {
+    color: var(--color-primary-hover);
+}
+
+/* -------------------------
+   EVENTS TABLE
+------------------------- */
+.table-events {
+    background-color: var(--color-bg);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    font-size: 0.7rem;
+}
+
+@media (min-width: 768px) {
+    .table-events {
+        font-size: 1rem;
+    }
+}
+
+.table-events thead {
+    background-color: var(--color-surface-2);
+}
+
+.table-events td,
+.table-events th {
+    border-color: var(--color-border);
+}
+
+.table-events a {
+    color: var(--color-primary);
+}
+
+.table-events a:hover {
+    color: var(--color-primary-hover);
+}
+
+.hide {
+    display: none;
+}
